@@ -1,0 +1,482 @@
+{
+  "categories": [
+    "Todos",
+    "Series",
+    "Anime",
+    "Princesas",
+    "Animadas",
+    "Acción & Aventura",
+    "Románticas",
+    "Guerra",
+    "Superhéroes",
+    "Comedia"
+  ],
+  "synopses": {
+    "onegai-my-melody-temp-1": "My Melody llega al mundo humano con la misión de detener a Kuromi y su melodía oscura, mientras intenta ayudar a sus amigos sin provocar más caos.",
+    "no-game-no-life": "Dos hermanos invencibles en los videojuegos son transportados a Disboard, un mundo donde todo se decide mediante apuestas y juegos.",
+    "friends": "Seis inseparables amigos navegan el amor, el trabajo y la vida adulta en Manhattan entre risas, enredos y el icónico Central Perk.",
+    "death-note": "Un estudiante brillante encuentra un cuaderno sobrenatural capaz de matar a cualquier persona cuyo nombre sea escrito en él, iniciando un duelo de ingenio contra el detective L.",
+    "barbie-princesa-de-la-isla": "Tras naufragar de niña y crecer junto a animales parlantes, Ro llega a la realeza para descubrir su verdadero origen y proteger su reino.",
+    "barbie-escuela-de-princesas": "Una joven becada ingresa a una prestigiosa academia real donde deberá aprender etiqueta, baile y valentía para reclamar su corona.",
+    "barbie-12-princesas-bailarinas": "Doce hermanas reales descubren un pasadizo secreto hacia un mundo mágico donde bailan toda la noche, hasta que su reino corre peligro.",
+    "aventuras-de-princesas": "Relatos de fantasía y compañerismo en los que jóvenes herederas enfrentan misterios y pruebas lejos del castillo.",
+    "princesa-y-pony-prohibido": "Un vínculo inesperado entre una princesa y un corcel legendario desata una travesía por tierras encantadas.",
+    "la-era-de-hielo-1": "Un mamut solitario, un perezoso torpe y un tigre dientes de sable unen fuerzas para devolver un bebé humano a su tribu.",
+    "la-era-de-hielo-2": "El deshielo amenaza el valle y la manada emprende un viaje contrarreloj mientras descubre que no es la última de su especie.",
+    "spider-man-un-nuevo-universo": "Ambientada cuatro años después del hechizo de Spider-Man: No Way Home, Peter Parker opera a tiempo completo como Spider-Man en una Nueva York donde nadie lo recuerda. En lugar de depender de mentores, su dinámica con otros héroes callejeros es más cercana a la de compañeros, mientras enfrenta una mutación peligrosa y una nueva amenaza.",
+    "la-era-de-hielo-3": "La búsqueda de Sid lleva al grupo a un mundo subterráneo repleto de dinosaurios y viejos rivales.",
+    "la-era-de-hielo-4": "Una deriva continental separa a Manny de su familia y lo obliga a enfrentarse a una tripulación pirata en alta mar.",
+    "valiente-2012": "Decidida a labrar su propio destino en las Tierras Altas de Escocia, Mérida recurre a un hechizo imprudente que pone en peligro a su familia.",
+    "arthur-y-los-minimoys": "Para salvar la casa de su abuelo, un niño se adentra en el jardín y se encoge para aliarse con los diminutos habitantes del reino.",
+    "el-libro-de-la-vida": "En el Día de los Muertos, un joven músico viaja entre tres mundos mágicos para reencontrarse con su gran amor.",
+    "bilal-animada": "Inspirada en una historia real, sigue a un niño con el sueño de ser guerrero que encuentra su voz y liderazgo en medio de la adversidad.",
+    "ozzy-animada": "Un perro mimado es enviado a un hotel canino que resulta ser una trampa, y deberá organizar una fuga con sus nuevos amigos.",
+    "barbie-magia-de-pegaso": "Annika surca las nubes junto a un pegaso alado para romper una maldición que convirtió a su familia en piedra.",
+    "barbie-big-city-big-dreams": "Con el mismo nombre y una gran ambición musical, dos artistas compiten y se apoyan para brillar en Nueva York.",
+    "cubo-cero-rocket": "Un thriller de encierro y supervivencia donde cada decisión dentro de una estructura letal puede ser la última.",
+    "persecucion-implacable-rocket": "Un trayecto cotidiano se convierte en una carrera contrarreloj cuando una amenaza implacable cierra todas las salidas.",
+    "impacto-mortal-rocket": "A miles de pies de altura, una emergencia a bordo obliga a improvisar para evitar una catástrofe.",
+    "ecos-de-balas": "Tensión, lealtades fracturadas y ajuste de cuentas en una historia de acción sin respiro.",
+    "dos-veintidos-222": "Patrones inquietantes y coincidencias exactas arrastran a sus protagonistas hacia un desenlace inevitable.",
+    "despertar-de-aventuras": "Una expedición fuera de mapa pone a prueba el ingenio y la resistencia de quienes se atreven a cruzar.",
+    "unexpected-getaway": "Una escapada que prometía calma se transforma en una misión improvisada llena de giros.",
+    "a-dos-metros-de-ti": "Dos jóvenes pacientes con fibrosis quística construyen una conexión intensa mientras respetan una distancia vital.",
+    "un-paraiso-real": "Un romance marcado por los contrastes, los secretos familiares y la decisión de seguir al corazón.",
+    "un-paraiso-real-2": "La historia continúa con nuevos dilemas, reencuentros y el peso de lo que quedó pendiente.",
+    "me-vuelves-loca": "Comedia y enredos sentimentales donde las primeras impresiones quedan completamente superadas.",
+    "trampa-de-guerra": "En territorio hostil, un pelotón debe sobrevivir a una emboscada calculada milímetro a milímetro.",
+    "guerra-del-pacifico-2": "Crónica bélica de resistencia y estrategia en escenarios marítimos y costeros de alto riesgo.",
+    "vietnam-prisionero-de-guerra": "Drama de supervivencia y camaradería centrado en el intento de resistir y regresar a casa.",
+    "superheroes-la-pelicula": "Parodia de acción y humor sobre orígenes accidentales, trajes imposibles y villanos fuera de control.",
+    "como-si-fuera-la-primera-vez": "Un hombre se enamora de una mujer que pierde la memoria de corto plazo cada noche, y debe conquistarla de nuevo cada día.",
+    "avengers-2012": "Un grupo de héroes con habilidades extraordinarias se une para enfrentar una amenaza que ninguno de ellos podría detener por separado.",
+    "avengers-endgame": "Los héroes sobrevivientes intentan revertir una devastadora pérdida y restaurar el equilibrio del universo.",
+    "iron-man": "Un genio industrial construye una armadura de alta tecnología para escapar del cautiverio y se convierte en un héroe blindado.",
+    "iron-man-2": "Con su identidad de héroe ya conocida por el mundo, un inventor blindado enfrenta nuevas amenazas y presiones del gobierno.",
+    "iron-man-3": "Tras un ataque a su hogar, un héroe blindado debe arreglárselas sin su armadura para enfrentar a un enemigo que ataca desde las sombras.",
+    "mentiroso-mentiroso": "Un abogado incapaz de decir una sola mentira durante 24 horas debe enfrentar las consecuencias en su vida profesional y familiar.",
+    "dragon-ball-beerus": "El dios de la destrucción despierta de un largo sueño y pone a prueba a los guerreros Z en busca de un rival a su altura."
+  },
+  "items": [
+    {
+      "id": "onegai-my-melody-temp-1",
+      "title": "Onegai My Melody Temp 1",
+      "category": "Series",
+      "badge": "224 eps.",
+      "cover": "./assets/media/my-melody.jpg",
+      "playlistUrl": "https://youtube.com/playlist?list=PLDJiHfL7CHG3Wdz_k83XuF753YDw9EUC8&si=ODwPXy_qTW0R66g6",
+      "backdrop": "./assets/media/Mymelodyposterior.png"
+    },
+    {
+      "id": "no-game-no-life",
+      "title": "No Game No Life",
+      "category": "Series",
+      "badge": "17 eps.",
+      "cover": "./assets/media/nogamenolife.jpg",
+      "playlistUrl": "https://youtube.com/playlist?list=PLtUvTENQd1FqNmBMbSTbPujjMzghZK2ey&si=zq8V5Jjjq1L7VhE2"
+    },
+    {
+      "id": "friends",
+      "title": "Friends",
+      "category": "Series",
+      "badge": "Temp 1–10",
+      "cover": "./assets/media/friends.jpg",
+      "backdrop": "./assets/media/friendsposterior.jpg",
+      "episodesUrl": "./data/friends.json"
+    },
+    {
+      "id": "death-note",
+      "title": "Death Note",
+      "category": "Anime",
+      "badge": "24 eps.",
+      "cover": "./assets/media/death-note.jpg",
+      "backdrop": "./assets/media/Deathnoteposterior.jpg",
+      "seasons": [
+        {
+          "season": 1,
+          "label": "Temporada 1",
+          "episodes": [
+            { "title": "Capítulo 1", "url": "https://hgcloud.to/e/7dk7pk65uix5" },
+            { "title": "Capítulo 2", "url": "https://hgcloud.to/e/2vurzpy69fqk" },
+            { "title": "Capítulo 3", "url": "https://hgcloud.to/e/bocs45a6nklw" },
+            { "title": "Capítulo 4", "url": "https://hgcloud.to/e/9ua6zawifwcz" },
+            { "title": "Capítulo 5", "url": "https://hgcloud.to/e/e2qg6lnjgizu" },
+            { "title": "Capítulo 6", "url": "https://hgcloud.to/e/p3t8nqvihxw9" },
+            { "title": "Capítulo 7", "url": "https://hgcloud.to/e/1xmxrg1ou5bc" },
+            { "title": "Capítulo 8", "url": "https://hgcloud.to/e/qyxx1pdshabg" },
+            { "title": "Capítulo 9", "url": "https://hgcloud.to/e/gdd46iroil28" },
+            { "title": "Capítulo 10", "url": "https://hgcloud.to/e/yit2xr1t2t46" },
+            { "title": "Capítulo 11", "url": "https://hgcloud.to/e/ff2a7wocum5z" },
+            { "title": "Capítulo 12", "url": "https://hgcloud.to/e/bklosk8hxg7a" },
+            { "title": "Capítulo 13", "url": "https://hgcloud.to/e/69qj5ciwxprg" },
+            { "title": "Capítulo 14", "url": "https://hgcloud.to/e/33ebcnv6n6w9" },
+            { "title": "Capítulo 15", "url": "https://hgcloud.to/e/5azovmmz9lbz" },
+            { "title": "Capítulo 16", "url": "https://hgcloud.to/e/0kcoaxmky4uh" },
+            { "title": "Capítulo 17", "url": "https://hgcloud.to/e/yr8si6kid3kv" },
+            { "title": "Capítulo 18", "url": "https://hgcloud.to/e/b1t755yt5fir" },
+            { "title": "Capítulo 19", "url": "https://hgcloud.to/e/5vbuwi9ucjf3" },
+            { "title": "Capítulo 20", "url": "https://hgcloud.to/e/b053k21gwszd" },
+            { "title": "Capítulo 21", "url": "https://mega.nz/file/6yRBjBLK#JDq3KeFDPqUskCVWgO6UyPxmlC7qm4KbX_dcnNmHYDA" },
+            { "title": "Capítulo 22", "url": "https://allisonargueworker.com/e/3u00u7segzfu" },
+            { "title": "Capítulo 23", "url": "https://hgcloud.to/e/54801k3tehn8" },
+            { "title": "Capítulo 24", "url": "https://hgcloud.to/e/qwo0p0ta7w7s" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "barbie-princesa-de-la-isla",
+      "title": "Barbie: La Princesa de la Isla",
+      "category": "Princesas",
+      "badge": "Princesas",
+      "cover": "./assets/media/barbielaprincesadelaisla.jpg",
+      "url": "https://mega.nz/file/VMsRWKCb#A8YCTMRRRoMwR3njfDEfV7X4TgNHwv63596NtL2bcwo"
+    },
+    {
+      "id": "barbie-escuela-de-princesas",
+      "title": "Barbie: Escuela de Princesas",
+      "category": "Princesas",
+      "badge": "Princesas",
+      "cover": "https://i.ytimg.com/vi/4_8cYTt7D-4/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=4_8cYTt7D-4"
+    },
+    {
+      "id": "barbie-12-princesas-bailarinas",
+      "title": "Barbie en las 12 Princesas Bailarinas",
+      "category": "Princesas",
+      "badge": "Princesas",
+      "cover": "https://i.ytimg.com/vi/VwgkYcExqw8/hqdefault.jpg",
+      "url": "https://youtu.be/VwgkYcExqw8?feature=shared"
+    },
+    {
+      "id": "aventuras-de-princesas",
+      "title": "Aventuras de Princesas",
+      "category": "Princesas",
+      "badge": "Princesas",
+      "cover": "https://i.ytimg.com/vi/TFInKP2HHsk/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=TFInKP2HHsk"
+    },
+    {
+      "id": "princesa-y-pony-prohibido",
+      "title": "La Princesa y el Pony Prohibido",
+      "category": "Princesas",
+      "badge": "Princesas",
+      "cover": "https://i.ytimg.com/vi/Dhn0MS_qu9o/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Dhn0MS_qu9o"
+    },
+    {
+      "id": "la-era-de-hielo-1",
+      "title": "La Era de Hielo 1",
+      "category": "Animadas",
+      "badge": "MEGA",
+      "cover": "./assets/media/laeradehielo1.jpg",
+      "url": "https://mega.nz/file/KywTgCZB#AMPZ9bFd2HkgNoQzGyiPvscBm0GMsr4krGIi2OZt5Ng"
+    },
+    {
+      "id": "la-era-de-hielo-2",
+      "title": "La Era de Hielo 2",
+      "category": "Animadas",
+      "badge": "MEGA",
+      "cover": "./assets/media/laeradehielo2.jpg",
+      "url": "https://mega.nz/file/q7AUQara#0Jl3i79PBa45qZg59-BycSSvD75rbrp59GVMtbKsA54"
+    },
+    {
+      "id": "spider-man-un-nuevo-universo",
+      "title": "Spider-Man: Brand New Day",
+      "category": "Animadas",
+      "badge": "MEGA",
+      "cover": "./assets/media/spider-man-brand-new-day.jpg",
+      "backdrop": "./assets/media/spiderbrandposterior.jpg",
+      "url": "https://mega.nz/file/27p2HLLR#GI2L1PfLTXLnyz1uE5osXwRbslAue7oOdrOa3ibPNRw"
+    },
+    {
+      "id": "la-era-de-hielo-3",
+      "title": "La Era de Hielo 3: El Origen de los Dinosaurios",
+      "category": "Animadas",
+      "badge": "Animación",
+      "cover": "https://i.ytimg.com/vi/z1Erxwh1J0o/hqdefault.jpg",
+      "url": "https://youtu.be/z1Erxwh1J0o?si=eTi77kzo9tpwyLA9"
+    },
+    {
+      "id": "la-era-de-hielo-4",
+      "title": "La Era de Hielo 4",
+      "category": "Animadas",
+      "badge": "Animación",
+      "cover": "https://play-lh.googleusercontent.com/yx_bFBkWnGO2WzWbdZV5tSs3RDVZPyysdo6T5x06stS1ZM66_3yA_G5ofpuvC5EYwr0",
+      "url": "https://www.youtube.com/watch?v=iY5VbPSMun8"
+    },
+    {
+      "id": "valiente-2012",
+      "title": "Valiente (2012)",
+      "category": "Animadas",
+      "badge": "Animación",
+      "cover": "./assets/media/valiente.jpg",
+      "url": "https://www.youtube.com/watch?v=z56YXLmgAb8"
+    },
+    {
+      "id": "arthur-y-los-minimoys",
+      "title": "Arthur y los Minimoys",
+      "category": "Animadas",
+      "badge": "Rocket Películas",
+      "cover": "https://i.ytimg.com/vi/-jQqy5g2Qm0/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=-jQqy5g2Qm0"
+    },
+    {
+      "id": "el-libro-de-la-vida",
+      "title": "El Libro de la Vida (2014)",
+      "category": "Animadas",
+      "badge": "Animación",
+      "cover": "https://i.ytimg.com/vi/R4jHgZGISHE/hqdefault.jpg",
+      "url": "https://youtu.be/Z8iBblJ4vH4?si=uxEiiyEqakmE-r8C"
+    },
+    {
+      "id": "bilal-animada",
+      "title": "Bilal",
+      "category": "Animadas",
+      "badge": "Animación",
+      "cover": "https://i.ytimg.com/vi/OBn5MHLfa94/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=OBn5MHLfa94"
+    },
+    {
+      "id": "ozzy-animada",
+      "title": "Ozzy",
+      "category": "Animadas",
+      "badge": "Animación",
+      "cover": "https://i.ytimg.com/vi/H_KR9TgdtMk/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=H_KR9TgdtMk"
+    },
+    {
+      "id": "barbie-magia-de-pegaso",
+      "title": "Barbie y La Magia de Pegaso",
+      "category": "Animadas",
+      "badge": "Animación",
+      "cover": "https://i.ytimg.com/vi/in7HFmjQZF8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=in7HFmjQZF8"
+    },
+    {
+      "id": "barbie-big-city-big-dreams",
+      "title": "Barbie: Big City, Big Dreams",
+      "category": "Animadas",
+      "badge": "Animación",
+      "cover": "https://i.ytimg.com/vi/3xf8zI5smJM/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=3xf8zI5smJM"
+    },
+    {
+      "id": "cubo-cero-rocket",
+      "title": "Cubo Cero",
+      "category": "Acción & Aventura",
+      "badge": "Rocket Películas",
+      "cover": "https://i.ytimg.com/vi/s6jFSNsRT9Y/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=s6jFSNsRT9Y"
+    },
+    {
+      "id": "persecucion-implacable-rocket",
+      "title": "Un Viaje sin Salida | Persecución Implacable",
+      "category": "Acción & Aventura",
+      "badge": "Rocket Películas",
+      "cover": "https://i.ytimg.com/vi/_GGCB14r_wM/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=_GGCB14r_wM"
+    },
+    {
+      "id": "impacto-mortal-rocket",
+      "title": "Un Vuelo Fuera de Control | Impacto Mortal",
+      "category": "Acción & Aventura",
+      "badge": "Rocket Películas",
+      "cover": "https://i.ytimg.com/vi/13yBwol3JUY/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=13yBwol3JUY"
+    },
+    {
+      "id": "ecos-de-balas",
+      "title": "Ecos de Balas",
+      "category": "Acción & Aventura",
+      "badge": "Acción",
+      "cover": "https://i.ytimg.com/vi/FZsIQl8kWbI/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=FZsIQl8kWbI"
+    },
+    {
+      "id": "dos-veintidos-222",
+      "title": "2:22",
+      "category": "Acción & Aventura",
+      "badge": "Acción",
+      "cover": "https://i.ytimg.com/vi/OX0kRtUNmIs/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=OX0kRtUNmIs"
+    },
+    {
+      "id": "despertar-de-aventuras",
+      "title": "Despertar de Aventuras",
+      "category": "Acción & Aventura",
+      "badge": "Aventura",
+      "cover": "https://i.ytimg.com/vi/eTEjbLn9jBw/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=eTEjbLn9jBw"
+    },
+    {
+      "id": "unexpected-getaway",
+      "title": "Unexpected Getaway",
+      "category": "Acción & Aventura",
+      "badge": "Aventura",
+      "cover": "https://i.ytimg.com/vi/vmdY39-633g/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=vmdY39-633g"
+    },
+    {
+      "id": "a-dos-metros-de-ti",
+      "title": "A Dos Metros de Ti",
+      "category": "Románticas",
+      "badge": "Romance",
+      "cover": "https://i.ytimg.com/vi/aAEOAbADcXI/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=aAEOAbADcXI"
+    },
+    {
+      "id": "un-paraiso-real",
+      "title": "Un Paraíso Real",
+      "category": "Románticas",
+      "badge": "Romance",
+      "cover": "https://i.ytimg.com/vi/RJJ1OElsBUc/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=RJJ1OElsBUc"
+    },
+    {
+      "id": "un-paraiso-real-2",
+      "title": "Un Paraíso Real 2",
+      "category": "Románticas",
+      "badge": "Romance",
+      "cover": "https://i.ytimg.com/vi/RJJ1OElsBUc/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=RJJ1OElsBUc"
+    },
+    {
+      "id": "me-vuelves-loca",
+      "title": "Me Vuelves Loca",
+      "category": "Románticas",
+      "badge": "Romance",
+      "cover": "https://i.ytimg.com/vi/wZnwigveQv8/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=wZnwigveQv8"
+    },
+    {
+      "id": "trampa-de-guerra",
+      "title": "Trampa de Guerra",
+      "category": "Guerra",
+      "badge": "Guerra",
+      "cover": "https://i.ytimg.com/vi/Jqh0iWCOfis/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=Jqh0iWCOfis"
+    },
+    {
+      "id": "guerra-del-pacifico-2",
+      "title": "La Guerra del Pacífico 2",
+      "category": "Guerra",
+      "badge": "Guerra",
+      "cover": "https://i.ytimg.com/vi/TkStLhyXSAc/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=TkStLhyXSAc"
+    },
+    {
+      "id": "vietnam-prisionero-de-guerra",
+      "title": "Vietnam, Prisionero de Guerra",
+      "category": "Guerra",
+      "badge": "Guerra",
+      "cover": "https://i.ytimg.com/vi/mYqS5JY6u5I/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=mYqS5JY6u5I"
+    },
+    {
+      "id": "superheroes-la-pelicula",
+      "title": "Superhéroes: La Película",
+      "category": "Superhéroes",
+      "badge": "Superhéroes",
+      "cover": "https://i.ytimg.com/vi/ooEQE4prcTo/hqdefault.jpg",
+      "url": "https://www.youtube.com/watch?v=ooEQE4prcTo"
+    },
+    {
+      "id": "amor-de-medianoche",
+      "title": "Amor de Medianoche",
+      "category": "Románticas",
+      "badge": "Romance",
+      "url": "https://my3cloud.com/e/c1yp88jm1eh8"
+    },
+    {
+      "id": "como-si-fuera-la-primera-vez",
+      "title": "Como si Fuera la Primera Vez",
+      "category": "Románticas",
+      "badge": "Romance",
+      "cover": "./assets/media/comosifueralaprimeravez.jpg",
+      "backdrop": "./assets/media/comosifueralaprimeravezposterior.jpg",
+      "url": "https://my3cloud.com/e/idgwtx54qsqy"
+    },
+    {
+      "id": "avengers-2012",
+      "title": "Avengers: Los Vengadores",
+      "category": "Superhéroes",
+      "badge": "Superhéroes",
+      "cover": "https://images.mubicdn.net/images/film/91480/cache-90908-1745491860/image-w1280.jpg",
+      "url": "https://mega.nz/file/IElCjJga#xd_yGlMGnZLOWSFwgA1XcxyVWQEVuRjwu1Qpny35mc8"
+    },
+    {
+      "id": "avengers-endgame",
+      "title": "Avengers: Endgame",
+      "category": "Superhéroes",
+      "badge": "Superhéroes",
+      "cover": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/79265cce-e763-4e59-99d9-1006cfe5875e/compose?format=webp&width=2560",
+      "url": "https://mega.nz/file/ZdMg2YwT#JeyhUh9JM3ExAoRNkHsovgfcn5FLGDhvzkljK9jPjMU"
+    },
+    {
+      "id": "iron-man",
+      "title": "Iron Man",
+      "category": "Superhéroes",
+      "badge": "Superhéroes",
+      "cover": "./assets/media/Ironman.jpg",
+      "backdrop": "./assets/media/Ironmanposterior.jpg",
+      "url": "https://mega.nz/file/BJ0wnRoL#Cn7bZgF7u6uwSgWQImIOa3DEkOabuR8c-uFMbRgI-dU"
+    },
+    {
+      "id": "kung-fu-panda",
+      "title": "Kung Fu Panda",
+      "category": "Animadas",
+      "badge": "MEGA",
+      "url": "https://mega.nz/file/BdtlmDgB#0bE0-c0j6B1dwqXk5ZYONE-i9IU6yjw5u_WtUQOEfZY",
+      "cover": "https://www.pluggedin.com/wp-content/uploads/2014/11/kung-fu-panda-2008-main-image-movie-review-1024x576.jpg"
+    },
+    {
+      "id": "iron-man-2",
+      "title": "Iron Man 2",
+      "category": "Superhéroes",
+      "badge": "Superhéroes",
+      "cover": "https://disney.images.edge.bamgrid.com/ripcut-delivery/v2/variant/disney/084394dd-1a96-485b-8f84-2bb3230fc5bd/compose?aspectRatio=1.78&format=webp&width=1200",
+      "url": "https://hgcloud.to/e/qunfdxitnl5b"
+    },
+    {
+      "id": "iron-man-3",
+      "title": "Iron Man 3",
+      "category": "Superhéroes",
+      "badge": "Superhéroes",
+      "cover": "https://cdn.marvel.com/content/2x/ironman3_lob_mas_hlf_01_2.webp",
+      "url": "https://hgcloud.to/e/zjo7wxiy9f9y"
+    },
+    {
+      "id": "mentiroso-mentiroso",
+      "title": "Mentiroso Mentiroso",
+      "category": "Comedia",
+      "badge": "Comedia",
+      "cover": "https://m.media-amazon.com/images/S/pv-target-images/ca6b89e5eec2ea7aa837972cafa8c430fc925e55ef769b5afd65162a31ec5c53._UR1920,1080_.jpg",
+      "url": "https://hgcloud.to/e/4kx58nwy207o"
+    },
+    {
+      "id": "dragon-ball-beerus",
+      "title": "Dragon Ball Z: La Saga de Beerus",
+      "category": "Anime",
+      "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuK7D74ulnuCCg7f2umD_WLsw4OAJcvVo-Wsk9EI1kaHkUuACEO0vAFOM&s=10",
+      "seasons": [
+        {
+          "season": 1,
+          "label": "Saga de Beerus",
+          "episodes": [
+            { "title": "Capítulo 1", "url": "https://mega.nz/file/MV8UVDpJ#Aaupo8GPPXiuPam50fX1HEsHdz70NNWft0CB5cRuOXo" },
+            { "title": "Capítulo 2", "url": "https://mega.nz/file/xB9FmB5b#23Hg8m8vmUT_uG6IO5rBVr6DNMKK9zgfDZK6lMWHO3o" },
+            { "title": "Capítulo 3", "url": "https://mega.nz/file/0dFmiJzR#nYpoNGM-KUHos0OR0lZPe747jMw4xrCRiQjeE_u9_R0" },
+            { "title": "Capítulo 4", "url": "https://mega.nz/file/sM0mkJrB#_yzm4ID0udL5IB1pB7rw0S-0NoCpi0D502ZaheRKc2c" },
+            { "title": "Capítulo 5", "url": "https://mega.nz/file/8V1RzSQR#0AlaAXUf0TmQIbC2UXq06qlHmu41BmwgKuNlUTIPn_s" },
+            { "title": "Capítulo 6", "url": "https://mega.nz/file/xNdQFZCD#BbdXTfwTLAfZ2X-vh20Bveh8oc2IeDtLjCltIaKWx8E" },
+            { "title": "Capítulo 7", "url": "https://mega.nz/file/RRURGRbb#mAXa_sIS72Lin4rWihUzOJXJdtHnKjqLBUGVzvNM63k" },
+            { "title": "Capítulo 8", "url": "https://mega.nz/file/VZ9kVYhS#3O56F_A75TbDKRZYtmjT8ieeIVAJa9938E95j4i01Dw" },
+            { "title": "Capítulo 9", "url": "https://mega.nz/file/FIFFnLBL#dOxEKQ5N6QxgZSayyRDqNXRA6VSd7_F3UMJ03PRD6Qk" },
+            { "title": "Capítulo 10", "url": "https://mega.nz/file/9QFRBBZJ#JehSYhLy6Rce3ET6xHf1THcxDVLZeuJ3WdTnKoIE8DU" }
+          ]
+        }
+      ]
+    }
+  ]
+}
