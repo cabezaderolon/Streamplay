@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#141414" />
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="STREAMSV" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png" />
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin />
+  <link rel="preconnect" href="https://www.youtube.com" crossorigin />
+  <title>STREAMSV</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+  <script defer src="https://www.youtube.com/iframe_api"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --nf-bg: #141414;
+      --nf-surface: #181818;
+      --nf-red: #e50914;
+      --nf-red-hover: #f6121d;
+    }
+
+    html, body {
+      background-color: var(--nf-bg);
+      color: #ffffff;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+    .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .nf-nav {
+      padding-top: env(safe-area-inset-top, 0px);
+      background: linear-gradient(to bottom, rgba(20, 20, 20, 0.98) 0%, rgba(20, 20, 20, 0.9) 75%, rgba(20, 20, 20, 0.5) 100%);
+    }
+
+    .nf-hero-bottom {
+      background: linear-gradient(
+        to top,
+        #141414 0%,
+        rgba(20, 20, 20, 0.92) 24%,
+        rgba(20, 20, 20, 0.55) 50%,
+        rgba(20, 20, 20, 0) 80%
+      );
+    }
+
+    .nf-hero-side {
+      background: linear-gradient(
+        to right,
+        rgba(20, 20, 20, 0.88) 0%,
+        rgba(20, 20, 20, 0.5) 38%,
+        transparent 72%
+      );
+    }
+
+    .nf-hero-top {
+      background: linear-gradient(to bottom, rgba(20, 20, 20, 0.7), transparent);
+    }
+
+    .nf-hero-text { text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75); }
+
+    .nf-btn-red {
+      background-color: var(--nf-red);
+      color: #fff;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .nf-btn-red:hover { background-color: var(--nf-red-hover); }
+
+    .nf-btn-dark {
+      background-color: rgba(109, 109, 110, 0.72);
+      color: #fff;
+      transition: background-color 0.2s ease;
+    }
+    .nf-btn-dark:hover { background-color: rgba(109, 109, 110, 0.48); }
+
+    #mediaStage:fullscreen,
+    #mediaStage:-webkit-full-screen {
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      border-radius: 0;
+      background: #000;
+    }
+
+    #mediaStage.force-landscape-rotate:fullscreen,
+    #mediaStage.force-landscape-rotate:-webkit-full-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (orientation: portrait) {
+      #mediaStage.force-landscape-rotate:fullscreen,
+      #mediaStage.force-landscape-rotate:-webkit-full-screen {
+        width: 100vh;
+        height: 100vw;
+        transform: rotate(90deg);
+        transform-origin: center center;
+      }
+    }
+
+    #videoContainer iframe,
+    #videoContainer video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-[#141414] text-white">
+
+  <header id="mainHeader" class="sticky top-0 z-40 nf-nav backdrop-blur-md border-b border-white/10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-6 min-w-0">
+        <a href="#" onclick="resetFilters()" class="flex items-center gap-2.5 select-none shrink-0">
+          <span class="text-xl sm:text-2xl font-black tracking-[0.14em] text-[#e50914] uppercase">STREAMSV</span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-2" id="categoryBar"></nav>
+      </div>
+
+      <div class="flex items-center gap-2.5 flex-1 lg:flex-initial max-w-md justify-end">
+        <div class="relative flex-1 sm:w-64">
+          <input id="searchInput" type="text" placeholder="Títulos, géneros, series..."
+            class="w-full bg-black/75 border border-white/25 focus:border-white rounded px-3.5 py-1.5 pr-9 text-sm text-white placeholder-neutral-400 outline-none transition" />
+          <svg class="w-4 h-4 text-neutral-300 absolute right-3 top-2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </div>
+
+        <button id="installPwaBtn" onclick="installPWA()"
+          class="hidden nf-btn-red text-xs font-bold px-3.5 py-2 rounded cursor-pointer shrink-0">
+          Instalar App
+        </button>
+      </div>
+    </div>
+
+    <div class="lg:hidden max-w-[1440px] mx-auto px-4 pb-2.5 flex items-center gap-2 overflow-x-auto scrollbar-hide" id="categoryBarMobile"></div>
+  </header>
+
+  <div class="bg-[#1f1f1f] border-b border-white/10">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-2 text-xs text-neutral-300 flex flex-wrap items-center justify-between gap-2">
+      <span>
+        Para evitar anuncios en fuentes externas te recomendamos
+        <a href="https://brave.com/download/" target="_blank" rel="noopener noreferrer" class="font-bold underline text-white hover:text-[#e50914]">Brave</a>.
+      </span>
+      <span id="catalogSyncStatus" class="text-neutral-400">Cargando catálogo…</span>
+    </div>
+  </div>
+
+  <section id="heroSection" class="relative w-full h-[520px] sm:h-[580px] overflow-hidden select-none bg-[#141414]">
+    <img id="heroBackdrop" src="" alt="" decoding="async" fetchpriority="high" class="absolute inset-0 w-full h-full object-cover object-center" />
+    <div class="nf-hero-top absolute inset-x-0 top-0 h-24"></div>
+    <div class="nf-hero-side hidden sm:block absolute inset-0"></div>
+    <div class="nf-hero-bottom absolute inset-0"></div>
+
+    <div class="absolute inset-0 z-10 max-w-[1440px] mx-auto px-4 sm:px-8 pb-7 flex flex-col justify-end">
+      <div class="max-w-xl space-y-2.5 nf-hero-text">
+        <div class="flex items-center gap-2">
+          <span class="px-1.5 py-0.5 rounded bg-[#e50914] text-[10px] font-black tracking-widest uppercase">Destacado</span>
+          <span id="heroBadge" class="text-xs font-bold text-neutral-200"></span>
+          <span id="heroCategory" class="text-xs text-neutral-300"></span>
+        </div>
+        <h1 id="heroTitle" class="text-3xl sm:text-5xl font-extrabold text-white leading-tight"></h1>
+        <p id="heroSynopsis" class="text-xs sm:text-sm text-neutral-100 line-clamp-3 leading-relaxed"></p>
+
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
+          <button onclick="playHeroItem()"
+            class="px-5 py-2.5 rounded bg-white text-black hover:bg-neutral-200 font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+            <span>Reproducir</span>
+          </button>
+          <button onclick="openDetailsFromHero()"
+            class="px-5 py-2.5 rounded nf-btn-dark font-bold text-sm inline-flex items-center gap-2 cursor-pointer">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            <span>Más info</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mt-4 flex items-center justify-between gap-4">
+        <div id="heroDots" class="flex items-center gap-2"></div>
+        <div class="flex items-center gap-2">
+          <button onclick="prevHeroSlide()" aria-label="Anterior" class="w-8 h-8 rounded-full bg-black/75 border border-white/25 text-white cursor-pointer">‹</button>
+          <button onclick="nextHeroSlide()" aria-label="Siguiente" class="w-8 h-8 rounded-full bg-black/75 border border-white/25 text-white cursor-pointer">›</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-8 py-7 space-y-9">
+    <div class="flex items-center justify-between">
+      <h2 id="sectionTitle" class="text-lg sm:text-2xl font-extrabold text-white">Todo el Catálogo</h2>
+      <span id="resultsCount" class="text-xs text-neutral-400"></span>
+    </div>
+    <div id="catalogContent" class="space-y-8"></div>
+  </main>
+
+  <div id="playerModal" class="fixed inset-0 z-50 hidden bg-[#141414] overflow-y-auto">
+    <div class="max-w-3xl mx-auto min-h-full flex flex-col bg-[#141414]">
+      <div class="sticky top-0 z-20 px-4 sm:px-6 py-3.5 bg-[#181818]/95 backdrop-blur border-b border-white/10 flex items-center justify-between gap-3">
+        <h2 class="text-sm sm:text-base font-extrabold uppercase tracking-wider text-white">Ficha del título</h2>
+        <button onclick="closePlayerModal()" aria-label="Cerrar"
+          class="w-9 h-9 rounded-full bg-white/10 hover:bg-[#e50914] text-white flex items-center justify-center cursor-pointer transition shrink-0">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-6 space-y-5 flex-1">
+        <div id="mediaStage" class="relative w-full aspect-video rounded-lg overflow-hidden bg-black ring-1 ring-white/10">
+          <img id="infoCover" src="" alt="" decoding="async" class="w-full h-full object-cover" />
+          <div id="videoContainer" class="hidden absolute inset-0 w-full h-full bg-black"></div>
+        </div>
+
+        <div class="space-y-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modalCategory" class="text-xs font-extrabold text-[#e50914]"></span>
+            <span id="modalBadge" class="text-xs text-neutral-400"></span>
+          </div>
+          <h1 id="modalTitle" class="text-2xl sm:text-3xl font-extrabold text-white leading-tight"></h1>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-1">
+            <button id="playInlineBtn" onclick="startInlinePlayback()"
+              class="px-5 py-2.5 rounded nf-btn-red font-extrabold text-sm inline-flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>
+              <span>Reproducir</span>
+            </button>
+            <button id="stopInlineBtn" onclick="stopInlinePlayback()"
+              class="hidden px-4 py-2.5 rounded nf-btn-dark font-bold text-sm cursor-pointer">
+              Ver portada
+            </button>
+            <button id="fullscreenRotateBtn" onclick="toggleFullscreenLandscape()"
+              class="px-3.5 py-2.5 rounded text-xs font-bold nf-btn-dark cursor-pointer">
+              Pantalla completa
+            </button>
+            <a id="directFallbackLink" href="#" target="_blank" rel="noopener noreferrer"
+              class="hidden px-3.5 py-2.5 rounded text-xs font-bold nf-btn-dark text-white">
+              Abrir fuente ↗
+            </a>
+          </div>
+        </div>
+
+        <div id="episodeBar" class="hidden flex flex-wrap items-center justify-between gap-2 bg-[#181818] border border-white/10 rounded-lg px-3.5 py-2.5">
+          <p id="currentEpisodeLabel" class="text-xs sm:text-sm font-bold text-white truncate flex-1 min-w-0"></p>
+          <div id="episodeNav" class="hidden flex items-center gap-2 shrink-0">
+            <button id="prevBtn" onclick="prevEpisode()"
+              class="px-3 py-1.5 rounded text-xs font-bold nf-btn-dark cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed">
+              ‹ Anterior
+            </button>
+            <button id="nextBtn" onclick="nextEpisode()"
+              class="px-3 py-1.5 rounded text-xs font-extrabold bg-white text-black hover:bg-neutral-200 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed">
+              Siguiente ›
+            </button>
+          </div>
+        </div>
+
+        <p id="playerNotice" class="hidden px-3.5 py-2.5 rounded text-xs font-semibold text-neutral-100 bg-[#1f1f1f] border border-white/15"></p>
+
+        <section class="space-y-1.5">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-neutral-400">Sinopsis</h3>
+          <p id="modalSynopsis" class="text-sm text-neutral-200 leading-relaxed"></p>
+        </section>
+
+        <section id="episodesSection" class="hidden space-y-3 pt-2 border-t border-white/10">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold uppercase tracking-wider text-white">Temporadas y Capítulos</h3>
+            <span id="episodesCount" class="text-xs text-neutral-400"></span>
+          </div>
+          <div id="seasonsBar" class="hidden flex items-center gap-2 overflow-x-auto scrollbar-hide pb-1"></div>
+          <p id="episodesLoading" class="hidden text-xs text-neutral-400">Cargando capítulos…</p>
+          <div id="episodesGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2 max-h-72 overflow-y-auto pr-1"></div>
+        </section>
+
+        <section id="similarSection" class="space-y-3 pt-2 border-t border-white/10">
+          <h3 id="similarTitle" class="text-sm font-extrabold uppercase tracking-wider text-white">Títulos similares</h3>
+          <div id="similarGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <footer class="border-t border-white/10 py-6 text-center text-xs text-neutral-400">
+    STREAMSV
+  </footer>
+
+  <script>
+    const PLAYER_ERROR_MSG = 'lo sentimos, estamos teniendo problemas con este video en este momento:(';
+    const SVG_PLAY_SMALL = `<svg class="w-3.5 h-3.5 shrink-0 text-[#e50914]" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"></polygon></svg>`;
+    const REMOTE_CATALOG_URL = './catalog.json';
+    const LS_PLAYLIST = 'streamsv_pl_';
+    const LS_CATALOG_CACHE = 'streamsv_remote_catalog_v50';
+
+    const EP_IDLE = 'px-3 py-2 rounded text-xs font-semibold text-left cursor-pointer inline-flex items-center gap-2 w-full bg-white/10 text-neutral-200 hover:bg-white/20';
+    const EP_ACTIVE = 'px-3 py-2 rounded text-xs font-bold text-left cursor-pointer inline-flex items-center gap-2 w-full bg-[#e50914] text-white';
+    const S_IDLE = 'px-3 py-1 rounded text-xs font-bold whitespace-nowrap cursor-pointer bg-white/10 text-neutral-200 hover:bg-white/20';
+    const S_ACTIVE = 'px-3 py-1 rounded text-xs font-bold whitespace-nowrap cursor-pointer bg-[#e50914] text-white';
+
+    function lsGet(k, f) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : f; } catch (e) { return f; } }
+    function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+    let catalogItems = [];
+    let categories = ['Todos', 'Series', 'Anime', 'Princesas', 'Animadas', 'Acción & Aventura', 'Románticas', 'Guerra', 'Superhéroes'];
+    let titlesSynopses = {};
+    let activeCategory = 'Todos';
+    let heroSlides = [];
+    let heroIndex = 0;
+    let heroTimer = null;
+    let hlsInstance = null;
+    let ytPlayer = null;
+    let ytWaitTimer = null;
+    let ytFailTimer = null;
+    let ytConfirmed = false;
+    let currentItem = null;
+    let currentSeason = null;
+    let episodeIds = [];
+    let manualEpisodes = [];
+    let activeManualIndex = 0;
+    let deferredPrompt = null;
+
+    const findItem = (id) => catalogItems.find((i) => i.id === id);
+    const escapeHtml = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const synopsisFor = (item) => (item.synopsis && item.synopsis.trim()) || titlesSynopses[item.id] || `Disfruta de ${item.title} en ${item.category}.`;
+
+    const ART_FALLBACK = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0b0e"/><stop offset="1" stop-color="#0b0b0b"/></linearGradient></defs><rect width="1280" height="720" fill="url(#g)"/><polygon points="580,270 580,450 730,360" fill="#e50914" fill-opacity=".85"/></svg>'
+    );
+
+    function artFor(item) {
+      const key = String(item.id || item.title || '');
+      const h = [...key].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 0) % 360;
+      const h2 = (h + 55) % 360;
+      const letter = escapeHtml((String(item.title || '?').trim()[0] || '?').toUpperCase());
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+<defs>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${h},55%,26%)"/><stop offset="1" stop-color="hsl(${h2},60%,8%)"/></linearGradient>
+<radialGradient id="r" cx="62%" cy="38%" r="55%"><stop offset="0" stop-color="hsl(${h2},85%,58%)" stop-opacity=".45"/><stop offset="1" stop-color="hsl(${h2},85%,58%)" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1280" height="720" fill="url(#b)"/>
+<rect width="1280" height="720" fill="url(#r)"/>
+<circle cx="760" cy="300" r="250" fill="none" stroke="hsl(${h2},85%,78%)" stroke-opacity=".18" stroke-width="2"/>
+<text x="700" y="480" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="460" fill="hsl(${h2},85%,85%)" fill-opacity=".16">${letter}</text>
+<polygon points="680,235 680,365 790,300" fill="#ffffff" fill-opacity=".85"/>
+</svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function handleThumbError(img) {
+      const src = img.getAttribute('src') || '';
+      if (src.startsWith('data:image/svg+xml')) return;
+      if (src.includes('maxresdefault.jpg')) { img.src = src.replace('maxresdefault.jpg', 'sddefault.jpg'); return; }
+      if (src.includes('sddefault.jpg')) { img.src = src.replace('sddefault.jpg', 'hqdefault.jpg'); return; }
+      const item = catalogItems.find((i) => i.title === img.alt);
+      img.onerror = null;
+      img.src = item ? artFor(item) : ART_FALLBACK;
+    }
+
+    const ytFrameUrl = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+    const extractYouTubeId = (url) => String(url || '').match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/)?.[1] || null;
+    const extractPlaylistId = (url) => String(url || '').match(/[?&]list=([a-zA-Z0-9_-]+)/)?.[1] || null;
+    const toWatchYouTubeUrl = (url) => { const id = extractYouTubeId(url); return id ? `https://www.youtube.com/watch?v=${id}` : url; };
+    const getCachedPlaylist = (item) => { const listId = item.playlistUrl ? extractPlaylistId(item.playlistUrl) : null; return listId ? lsGet(LS_PLAYLIST + listId, null) : null; };
+
+    function getFirstEpisodesFromItem(item) {
+      if (Array.isArray(item.seasons) && item.seasons.length) {
+        return item.seasons.find((x) => Array.isArray(x.episodes) && x.episodes.length)?.episodes || [];
+      }
+      return Array.isArray(item.episodes) ? item.episodes : [];
+    }
+
+    function coverFor(item) {
+      if (item.cover) {
+        const raw = String(item.cover);
+        if (raw.startsWith('./') || raw.startsWith('data:image/svg+xml')) return raw;
+        return raw.replace(/\/(hqdefault|mqdefault|default)\.jpg(\?.*)?$/i, '/maxresdefault.jpg$2');
+      }
+      const cached = getCachedPlaylist(item);
+      if (cached?.length) return ytFrameUrl(cached[0]);
+      const eps = getFirstEpisodesFromItem(item);
+      const ytEp = eps.length ? extractYouTubeId(eps[0].url || '') : null;
+      if (ytEp) return ytFrameUrl(ytEp);
+      const ytUrl = extractYouTubeId(item.url || '');
+      return ytUrl ? ytFrameUrl(ytUrl) : artFor(item);
+    }
+
+    function heroBackdropFor(item) {
+      return item.backdrop || coverFor(item);
+    }
+
+    function badgeFor(item) {
+      const cached = getCachedPlaylist(item);
+      if (cached?.length) return `${cached.length} eps.`;
+      if (Array.isArray(item.seasons) && item.seasons.length) {
+        if (item.seasons.length === 1) {
+          const count = item.seasons[0].episodes?.length || 0;
+          return count ? `${count} eps.` : 'Temp 1';
+        }
+        return `Temp 1–${item.seasons.length}`;
+      }
+      const eps = getFirstEpisodesFromItem(item);
+      return eps.length ? `${eps.length} eps.` : (item.badge || (item.playlistUrl ? 'Playlist' : 'Video'));
+    }
+
+    function renderCategories() {
+      const html = categories.map((cat) => {
+        const active = activeCategory === cat;
+        return `<button onclick="selectCategory('${cat}')" class="px-3.5 py-1.5 rounded text-xs font-bold whitespace-nowrap cursor-pointer ${active ? 'bg-[#e50914] text-white' : 'bg-white/10 text-neutral-200 hover:bg-white/20'}">${cat}</button>`;
+      }).join('');
+      document.getElementById('categoryBar').innerHTML = html;
+      document.getElementById('categoryBarMobile').innerHTML = html;
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      document.getElementById('sectionTitle').textContent = cat === 'Todos' ? 'Todo el Catálogo' : cat;
+      renderCategories();
+      renderCatalog();
+    }
+
+    function resetFilters() { document.getElementById('searchInput').value = ''; selectCategory('Todos'); }
+
+    function setupHeroSlides() {
+      const featuredIds = [
+        'como-si-fuera-la-primera-vez',
+        'spider-man-un-nuevo-universo',
+        'friends',
+        'onegai-my-melody-temp-1',
+        'death-note'
+      ];
+      const picked = featuredIds.map((id) => findItem(id)).filter(Boolean);
+      const series = catalogItems.filter((i) => i.category === 'Series' || i.category === 'Anime');
+      heroSlides = picked.length ? picked : (series.length ? series : catalogItems.slice(0, 6));
+      heroIndex = 0;
+      renderHero();
+      clearInterval(heroTimer);
+      if (heroSlides.length > 1) heroTimer = setInterval(() => nextHeroSlide(true), 7000);
+    }
+
+    function renderHero() {
+      const sec = document.getElementById('heroSection');
+      const q = document.getElementById('searchInput').value.trim();
+      if (!heroSlides.length || activeCategory !== 'Todos' || q) { sec.classList.add('hidden'); return; }
+      sec.classList.remove('hidden');
+      const item = heroSlides[heroIndex % heroSlides.length];
+      const bg = document.getElementById('heroBackdrop');
+      bg.alt = item.title;
+      bg.onerror = () => handleThumbError(bg);
+      bg.src = heroBackdropFor(item);
+      document.getElementById('heroBadge').textContent = badgeFor(item);
+      document.getElementById('heroCategory').textContent = item.category;
+      document.getElementById('heroTitle').textContent = item.title;
+      document.getElementById('heroSynopsis').textContent = synopsisFor(item);
+      document.getElementById('heroDots').innerHTML = heroSlides.map((_, idx) => `<button onclick="goToHeroSlide(${idx})" class="h-1.5 rounded-full cursor-pointer ${idx === heroIndex ? 'w-7 bg-[#e50914]' : 'w-2.5 bg-white/40'}"></button>`).join('');
+    }
+
+    function goToHeroSlide(i) { heroIndex = (i + heroSlides.length) % heroSlides.length; renderHero(); }
+    function nextHeroSlide(auto = false) { goToHeroSlide(heroIndex + 1); if (!auto) { clearInterval(heroTimer); heroTimer = setInterval(() => nextHeroSlide(true), 7000); } }
+    function prevHeroSlide() { goToHeroSlide(heroIndex - 1); }
+    function playHeroItem() { const it = heroSlides[heroIndex]; if (it) openPlayerModal(it.id, { autoplay: true }); }
+    function openDetailsFromHero() { const it = heroSlides[heroIndex]; if (it) openPlayerModal(it.id); }
+
+    function cardTemplate(item) {
+      return `
+        <div onclick="openPlayerModal('${escapeHtml(item.id)}')" class="nf-card group relative shrink-0 w-44 sm:w-56 md:w-auto snap-start rounded-md overflow-hidden cursor-pointer bg-[#181818] ring-1 ring-white/10 hover:ring-white/60">
+          <div class="relative aspect-video">
+            <img src="${escapeHtml(coverFor(item))}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" onerror="handleThumbError(this)" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/95 via-black/35 to-transparent"></div>
+            <span class="absolute top-2 left-2 bg-black/80 text-[10px] font-bold px-2 py-0.5 rounded text-white">${escapeHtml(badgeFor(item))}</span>
+            <div class="absolute inset-x-0 bottom-0 p-2.5">
+              <h3 class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2 drop-shadow">${escapeHtml(item.title)}</h3>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderCatalog() {
+      renderHero();
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const filtered = catalogItems.filter((item) => {
+        const matchCat = activeCategory === 'Todos' || item.category === activeCategory;
+        const matchQ = !q || item.title.toLowerCase().includes(q) || item.category.toLowerCase().includes(q) || synopsisFor(item).toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById('resultsCount').textContent = `${filtered.length} título(s)`;
+      const container = document.getElementById('catalogContent');
+      if (activeCategory === 'Todos' && !q) {
+        container.innerHTML = categories.filter((c) => c !== 'Todos').map((cat) => {
+          const items = filtered.filter((i) => i.category === cat);
+          if (!items.length) return '';
+          return `
+            <section class="space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-base sm:text-lg font-extrabold text-white">${escapeHtml(cat)}</h3>
+                <button onclick="selectCategory('${escapeHtml(cat)}')" class="text-xs font-bold text-neutral-300 hover:text-white cursor-pointer">Ver todo ›</button>
+              </div>
+              <div class="flex md:grid md:grid-cols-4 lg:grid-cols-5 gap-3 overflow-x-auto md:overflow-visible scrollbar-hide pb-2 snap-x snap-mandatory">
+                ${items.map(cardTemplate).join('')}
+              </div>
+            </section>
+          `;
+        }).join('');
+      } else {
+        container.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">${filtered.map(cardTemplate).join('')}</div>`;
+      }
+    }
+
+    async function lockLandscapeSafe() {
+      try {
+        if (screen.orientation && typeof screen.orientation.lock === 'function') {
+          await screen.orientation.lock('landscape');
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    }
+    function unlockOrientationSafe() { try { screen.orientation?.unlock?.(); } catch (e) {} }
+
+    async function toggleFullscreenLandscape() {
+      const stage = document.getElementById('mediaStage');
+      if (!stage) return;
+      const isFs = Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+      if (!isFs) {
+        const req = stage.requestFullscreen || stage.webkitRequestFullscreen;
+        if (req) { try { await req.call(stage); } catch (e) {} }
+        const locked = await lockLandscapeSafe();
+        if (!locked) stage.classList.add('force-landscape-rotate');
+      } else {
+        stage.classList.remove('force-landscape-rotate');
+        const exit = document.exitFullscreen || document.webkitExitFullscreen;
+        if (exit) { try { await exit.call(document); } catch (e) {} }
+        unlockOrientationSafe();
+      }
+    }
+
+    document.addEventListener('fullscreenchange', () => {
+      if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+        unlockOrientationSafe();
+        document.getElementById('mediaStage')?.classList.remove('force-landscape-rotate');
+      }
+    });
+
+    function setFallbackLink(url) {
+      const link = document.getElementById('directFallbackLink');
+      link.href = url || '#';
+      link.classList.toggle('hidden', !url);
+    }
+
+    function setVideoStageVisible(show) {
+      document.getElementById('videoContainer').classList.toggle('hidden', !show);
+      document.getElementById('stopInlineBtn').classList.toggle('hidden', !show);
+    }
+
+    function syncEpisodeButtons(activeIdx, total) {
+      document.querySelectorAll('#episodesGrid button').forEach((b, i) => { b.className = i === activeIdx ? EP_ACTIVE : EP_IDLE; });
+      document.getElementById('prevBtn').disabled = activeIdx <= 0;
+      document.getElementById('nextBtn').disabled = activeIdx >= total - 1;
+      document.getElementById('episodeBar').classList.remove('hidden');
+    }
+
+    function destroyPlayers() {
+      if (hlsInstance) { hlsInstance.destroy(); hlsInstance = null; }
+      if (ytPlayer?.destroy) { try { ytPlayer.destroy(); } catch (e) {} }
+      ytPlayer = null;
+      clearInterval(ytWaitTimer);
+      clearTimeout(ytFailTimer);
+      ytConfirmed = false;
+      episodeIds = [];
+      manualEpisodes = [];
+      activeManualIndex = 0;
+      document.getElementById('playerNotice').classList.add('hidden');
+      setFallbackLink('');
+      document.getElementById('videoContainer').innerHTML = '';
+      setVideoStageVisible(false);
+      document.getElementById('episodeBar').classList.add('hidden');
+      document.getElementById('mediaStage')?.classList.remove('force-landscape-rotate');
+    }
+
+    function showPlayerNotice(msg = PLAYER_ERROR_MSG) {
+      const el = document.getElementById('playerNotice');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function showPlayerFailureOverlay(fallbackUrl = '') {
+      setVideoStageVisible(true);
+      showPlayerNotice(PLAYER_ERROR_MSG);
+      if (fallbackUrl) setFallbackLink(fallbackUrl);
+      document.getElementById('videoContainer').innerHTML = `
+        <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-[#111]">
+          <p class="text-sm sm:text-base font-bold text-white max-w-md">${escapeHtml(PLAYER_ERROR_MSG)}</p>
+        </div>
+      `;
+    }
+
+    function renderSeasonsBar(seasons, activeIdx) {
+      const bar = document.getElementById('seasonsBar');
+      if (!Array.isArray(seasons) || !seasons.length) { bar.classList.add('hidden'); bar.innerHTML = ''; return; }
+      bar.classList.remove('hidden');
+      bar.innerHTML = seasons.map((s, idx) => `<button onclick="selectSeason(${idx})" class="${idx === activeIdx ? S_ACTIVE : S_IDLE}">${escapeHtml(s.label || `Temporada ${s.season || idx + 1}`)}</button>`).join('');
+    }
+
+    function selectSeason(seasonIdx, autoplay = false) {
+      const s = currentItem?.seasons?.[seasonIdx];
+      if (!s) return;
+      currentSeason = s;
+      renderSeasonsBar(currentItem.seasons, seasonIdx);
+      manualEpisodes = Array.isArray(s.episodes) ? s.episodes : [];
+      document.getElementById('episodesLoading').classList.add('hidden');
+      document.getElementById('episodesCount').textContent = `${s.label || 'Temporada ' + s.season} • ${manualEpisodes.length}`;
+      const grid = document.getElementById('episodesGrid');
+      if (!manualEpisodes.length) {
+        grid.innerHTML = '';
+        document.getElementById('episodeNav').classList.add('hidden');
+        showPlayerNotice(PLAYER_ERROR_MSG);
+        return;
+      }
+      grid.innerHTML = manualEpisodes.map((ep, idx) => `<button onclick="selectManualEpisode(${idx}, true)" class="${EP_IDLE}">${SVG_PLAY_SMALL}<span class="truncate">${escapeHtml(ep.title || `Capítulo ${idx + 1}`)}</span></button>`).join('');
+      document.getElementById('episodeNav').classList.remove('hidden');
+      selectManualEpisode(0, autoplay);
+    }
+
+    function selectManualEpisode(idx, autoplay = true) {
+      if (idx < 0 || idx >= manualEpisodes.length) return;
+      activeManualIndex = idx;
+      const ep = manualEpisodes[idx];
+      const prefix = currentSeason ? `${currentItem.title} (${currentSeason.label || 'Temporada ' + currentSeason.season}) — ` : `${currentItem.title} — `;
+      const label = `${prefix}${ep.title || `Capítulo ${idx + 1}`}`;
+      document.getElementById('currentEpisodeLabel').textContent = label;
+      syncEpisodeButtons(idx, manualEpisodes.length);
+      if (autoplay) (ep.url ? renderSingleSource(ep.url, label) : showPlayerFailureOverlay(''));
+    }
+
+    function startPlaylist(item) {
+      const listId = extractPlaylistId(item.playlistUrl);
+      if (!listId) { showPlayerFailureOverlay(item.playlistUrl || ''); return; }
+      setVideoStageVisible(true);
+      document.getElementById('episodeBar').classList.remove('hidden');
+      document.getElementById('videoContainer').innerHTML = '<div id="ytPlayer"></div>';
+      const cached = lsGet(LS_PLAYLIST + listId, null);
+      if (cached?.length) { episodeIds = cached; renderEpisodes(); }
+      const create = () => {
+        try {
+          const vars = { listType: 'playlist', list: listId, autoplay: 1, rel: 0, playsinline: 1 };
+          if (/^https?:$/.test(location.protocol)) vars.origin = location.origin;
+          ytPlayer = new YT.Player('ytPlayer', {
+            width: '100%', height: '100%', playerVars: vars,
+            events: { onReady: syncPlaylist, onStateChange: syncPlaylist, onError: () => showPlayerFailureOverlay(item.playlistUrl) }
+          });
+          ytFailTimer = setTimeout(() => { if (!ytConfirmed) fallbackPlaylist(listId); }, 12000);
+        } catch (e) { showPlayerFailureOverlay(item.playlistUrl); }
+      };
+      let waited = 0;
+      ytWaitTimer = setInterval(() => {
+        if (window.YT?.Player) { clearInterval(ytWaitTimer); create(); }
+        else if ((waited += 150) > 8000) { clearInterval(ytWaitTimer); fallbackPlaylist(listId); }
+      }, 150);
+    }
+
+    function fallbackPlaylist(listId) {
+      const src = `https://www.youtube.com/embed/videoseries?list=${encodeURIComponent(listId)}&autoplay=1&rel=0&playsinline=1`;
+      document.getElementById('videoContainer').innerHTML = `<iframe src="${src}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      showPlayerNotice(PLAYER_ERROR_MSG);
+    }
+
+    function syncPlaylist() {
+      if (!ytPlayer?.getPlaylist || !currentItem) return;
+      const ids = ytPlayer.getPlaylist();
+      if (ids?.length) {
+        ytConfirmed = true;
+        clearTimeout(ytFailTimer);
+        episodeIds = ids;
+        lsSet(LS_PLAYLIST + extractPlaylistId(currentItem.playlistUrl), ids);
+        renderEpisodes();
+      }
+      updateNowPlaying();
+    }
+
+    function renderEpisodes() {
+      document.getElementById('episodesLoading').classList.add('hidden');
+      document.getElementById('episodesCount').textContent = `${episodeIds.length} capítulos`;
+      document.getElementById('episodesGrid').innerHTML = episodeIds.map((_, idx) => `<button onclick="jumpToEpisode(${idx})" class="${EP_IDLE}">${SVG_PLAY_SMALL}<span class="truncate">Capítulo ${idx + 1}</span></button>`).join('');
+      document.getElementById('episodeNav').classList.remove('hidden');
+      updateNowPlaying();
+    }
+
+    function updateNowPlaying() {
+      const idx = ytPlayer?.getPlaylistIndex?.();
+      if (idx == null || idx < 0 || !currentItem) return;
+      document.getElementById('currentEpisodeLabel').textContent = `${currentItem.title} — Capítulo ${idx + 1}/${episodeIds.length || ''}`;
+      syncEpisodeButtons(idx, episodeIds.length);
+    }
+
+    function jumpToEpisode(idx) { setVideoStageVisible(true); ytPlayer?.playVideoAt?.(idx); }
+    function nextEpisode() {
+      if (manualEpisodes.length) return selectManualEpisode(activeManualIndex + 1, true);
+      const i = ytPlayer?.getPlaylistIndex?.();
+      if (i != null && i < episodeIds.length - 1) ytPlayer.playVideoAt(i + 1);
+    }
+    function prevEpisode() {
+      if (manualEpisodes.length) return selectManualEpisode(activeManualIndex - 1, true);
+      const i = ytPlayer?.getPlaylistIndex?.();
+      if (i != null && i > 0) ytPlayer.playVideoAt(i - 1);
+    }
+
+    function renderSingleSource(url, title) {
+      const container = document.getElementById('videoContainer');
+      document.getElementById('playerNotice').classList.add('hidden');
+      setFallbackLink('');
+      setVideoStageVisible(true);
+      if (!url) { showPlayerFailureOverlay(''); return; }
+
+      const ytId = extractYouTubeId(url);
+      if (ytId) {
+        setFallbackLink(toWatchYouTubeUrl(url));
+        container.innerHTML = `<iframe src="https://www.youtube.com/embed/${ytId}?autoplay=1&rel=0&playsinline=1" title="${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else if (url.includes('.m3u8')) {
+        container.innerHTML = `<video id="hlsVideo" controls autoplay playsinline></video>`;
+        const video = document.getElementById('hlsVideo');
+        video.onerror = () => showPlayerFailureOverlay(url);
+        if (window.Hls?.isSupported()) {
+          hlsInstance = new Hls();
+          hlsInstance.on(Hls.Events.ERROR, (_, data) => { if (data?.fatal) showPlayerFailureOverlay(url); });
+          hlsInstance.loadSource(url);
+          hlsInstance.attachMedia(video);
+        } else { video.src = url; }
+      } else if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+        container.innerHTML = `<video src="${escapeHtml(url)}" controls autoplay playsinline onerror="showPlayerFailureOverlay('${escapeHtml(url)}')"></video>`;
+      } else {
+        try {
+          const u = new URL(url);
+          let embedUrl = url;
+          if (/mega\.nz$/i.test(u.hostname)) {
+            const m = u.pathname.match(/^\/file\/([^/#]+)\/?$/i);
+            if (m) embedUrl = `${u.origin}/embed/${m[1]}${u.hash}`;
+          } else if (/hgcloud\.to$/i.test(u.hostname)) {
+            const m = u.pathname.match(/^\/(?:[ed]\/)?([a-z0-9]+)\/?$/i);
+            if (m) embedUrl = `${u.origin}/e/${m[1]}`;
+          }
+          container.innerHTML = `<iframe src="${escapeHtml(embedUrl)}" title="${escapeHtml(title)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
+          setFallbackLink(url);
+        } catch (e) { showPlayerFailureOverlay(url); }
+      }
+    }
+
+    function startInlinePlayback() {
+      if (!currentItem) return;
+      if (currentItem.seasons?.length) {
+        const ep = manualEpisodes[activeManualIndex] || getFirstEpisodesFromItem(currentItem)[0];
+        if (!ep?.url) return showPlayerFailureOverlay('');
+        const prefix = currentSeason ? `${currentItem.title} (${currentSeason.label || 'Temporada ' + currentSeason.season}) — ` : `${currentItem.title} — `;
+        const label = `${prefix}${ep.title || 'Capítulo 1'}`;
+        document.getElementById('currentEpisodeLabel').textContent = label;
+        document.getElementById('episodeBar').classList.remove('hidden');
+        renderSingleSource(ep.url, label);
+      } else if (currentItem.playlistUrl) {
+        startPlaylist(currentItem);
+      } else if (currentItem.url) {
+        document.getElementById('currentEpisodeLabel').textContent = currentItem.title;
+        document.getElementById('episodeBar').classList.remove('hidden');
+        renderSingleSource(currentItem.url, currentItem.title);
+      } else {
+        showPlayerFailureOverlay('');
+      }
+    }
+
+    function stopInlinePlayback() { destroyPlayers(); }
+
+    function renderSimilar(item) {
+      const section = document.getElementById('similarSection');
+      let related = catalogItems.filter((i) => i.id !== item.id && i.category === item.category);
+      if (item.category === 'Anime') {
+        related = [...related, ...catalogItems.filter((i) => i.id !== item.id && (i.id === 'no-game-no-life' || i.id === 'onegai-my-melody-temp-1'))];
+      }
+      related = related.slice(0, 6);
+      if (!related.length) { section.classList.add('hidden'); return; }
+      section.classList.remove('hidden');
+      document.getElementById('similarTitle').textContent = item.category === 'Anime' ? 'Más anime' : `Más de ${item.category}`;
+      document.getElementById('similarGrid').innerHTML = related.map((r) => `
+        <div onclick="openPlayerModal('${escapeHtml(r.id)}')" class="group relative rounded overflow-hidden cursor-pointer bg-[#181818] ring-1 ring-white/10 hover:ring-white/60">
+          <div class="relative aspect-video">
+            <img src="${escapeHtml(coverFor(r))}" alt="${escapeHtml(r.title)}" loading="lazy" decoding="async" onerror="handleThumbError(this)" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/15 to-transparent"></div>
+            <div class="absolute inset-x-0 bottom-0 p-2.5">
+              <h4 class="text-xs font-bold text-white line-clamp-2">${escapeHtml(r.title)}</h4>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function loadItemEpisodesIfNeeded(item) {
+      if (Array.isArray(item.seasons) && item.seasons.length) return;
+      if (!item.episodesUrl) return;
+      document.getElementById('episodesSection').classList.remove('hidden');
+      document.getElementById('episodesLoading').classList.remove('hidden');
+      try {
+        const res = await fetch(item.episodesUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        if (Array.isArray(data.seasons)) item.seasons = data.seasons;
+      } catch (e) {
+        showPlayerNotice(PLAYER_ERROR_MSG);
+      } finally {
+        document.getElementById('episodesLoading').classList.add('hidden');
+      }
+    }
+
+    async function openPlayerModal(itemId, opts = {}) {
+      const item = findItem(itemId);
+      if (!item) return;
+      destroyPlayers();
+      currentItem = item;
+      currentSeason = null;
+      if (!history.state?.streamsvModal) history.pushState({ streamsvModal: itemId }, '', '#watch');
+
+      document.getElementById('modalCategory').textContent = item.category;
+      document.getElementById('modalBadge').textContent = badgeFor(item);
+      document.getElementById('modalTitle').textContent = item.title;
+      const coverEl = document.getElementById('infoCover');
+      coverEl.alt = item.title;
+      coverEl.onerror = () => handleThumbError(coverEl);
+      coverEl.src = coverFor(item);
+      document.getElementById('modalSynopsis').textContent = synopsisFor(item);
+
+      const epSection = document.getElementById('episodesSection');
+      const grid = document.getElementById('episodesGrid');
+      if (item.episodesUrl && !item.seasons?.length) {
+        await loadItemEpisodesIfNeeded(item);
+      }
+      if (item.seasons?.length) {
+        epSection.classList.remove('hidden');
+        grid.innerHTML = '';
+        selectSeason(0, false);
+      } else if (item.playlistUrl) {
+        epSection.classList.remove('hidden');
+        renderSeasonsBar(null, 0);
+        grid.innerHTML = '';
+        document.getElementById('episodesLoading').classList.remove('hidden');
+        const cached = getCachedPlaylist(item);
+        if (cached?.length) { episodeIds = cached; renderEpisodes(); }
+      } else {
+        epSection.classList.add('hidden');
+        renderSeasonsBar(null, 0);
+        grid.innerHTML = '';
+      }
+
+      renderSimilar(item);
+      const modal = document.getElementById('playerModal');
+      modal.classList.remove('hidden');
+      modal.scrollTop = 0;
+      document.body.classList.add('overflow-hidden');
+      if (opts.autoplay) startInlinePlayback();
+    }
+
+    function closePlayerModal(fromPopstate = false) {
+      unlockOrientationSafe();
+      destroyPlayers();
+      currentItem = null;
+      currentSeason = null;
+      document.getElementById('playerModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+      if (!fromPopstate && history.state?.streamsvModal) history.back();
+    }
+
+    window.addEventListener('popstate', () => {
+      if (!document.getElementById('playerModal').classList.contains('hidden')) closePlayerModal(true);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !document.getElementById('playerModal').classList.contains('hidden')) closePlayerModal();
+    });
+
+    async function syncRemoteCatalog() {
+      const statusEl = document.getElementById('catalogSyncStatus');
+      try {
+        const res = await fetch(REMOTE_CATALOG_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error();
+        const data = await res.json();
+        const items = Array.isArray(data) ? data : data.items;
+        if (!Array.isArray(items) || !items.length) throw new Error();
+        if (!Array.isArray(data) && Array.isArray(data.categories) && data.categories.length) categories = data.categories;
+        if (!Array.isArray(data) && data.synopses && typeof data.synopses === 'object') titlesSynopses = { ...titlesSynopses, ...data.synopses };
+        catalogItems = items;
+        lsSet(LS_CATALOG_CACHE, { items, categories, synopses: titlesSynopses });
+        statusEl.textContent = 'Catálogo sincronizado';
+      } catch (e) {
+        const cached = lsGet(LS_CATALOG_CACHE, null);
+        if (cached?.items?.length) {
+          catalogItems = cached.items;
+          if (Array.isArray(cached.categories)) categories = cached.categories;
+          if (cached.synopses) titlesSynopses = { ...cached.synopses };
+          statusEl.textContent = 'Catálogo en caché';
+        } else {
+          statusEl.textContent = 'Sin catálogo local';
+        }
+      }
+      renderCategories();
+      setupHeroSlides();
+      renderCatalog();
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installPwaBtn').classList.remove('hidden');
+    });
+    function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    }
+
+    document.getElementById('searchInput').addEventListener('input', renderCatalog);
+    renderCategories();
+    syncRemoteCatalog();
+  </script>
+</body>
+</html>
